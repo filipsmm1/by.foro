@@ -2,8 +2,8 @@
 
 Images were generated with ChatGPT (Codex CLI) as natural-light still lifes and
 reviewed one by one before use. Amazon links are direct product pages found on
-amazon.com on 12 December 2026. Set AFFILIATE_TAG to the by.foro Amazon
-Associates tracking ID and rerun to add it to every shopping link.
+amazon.com on 12 December 2026; the owner supplied the by.foro Associates
+short links in AFFILIATE_LINKS.
 """
 from __future__ import annotations
 
@@ -22,12 +22,33 @@ GEN = Path(r"C:\Users\filip\.codex\generated_images")
 DATE = "2026-12-12"
 base.PUBLISHED, base.PUBLISHED_LABEL, base.PUBLISHED_ISO = DATE, "12 December 2026", DATE + "T12:00:00+01:00"
 
-AFFILIATE_TAG = ""
+AFFILIATE_LINKS = {
+    "demeter-christmas-tree": "https://link.amazon/B0dm0o1DA",
+    "demeter-fraser-fir": "https://link.amazon/B06ncdxJG",
+    "af-fierce": "https://link.amazon/B08l2Vgsr",
+    "byredo-gypsy-water": "https://link.amazon/B05Z8LIOO",
+    "margiela-by-the-fireplace": "https://link.amazon/B00Iy5hs1",
+    "thymes-frasier-fir-room-spray": "https://link.amazon/B09HW0bDF",
+    "fratelli-orsini-isabella": "https://link.amazon/B049vyWm8",
+    "harssidanzar-gl006": "https://link.amazon/B05Yf7fMp",
+    "isotoner-smartouch-stretch": "https://link.amazon/B0ca0RtB8",
+    "fratelli-orsini-leonora": "https://link.amazon/B05Zh5GFN",
+    "warmen-opera-long": "https://link.amazon/B0ba5RIuj",
+    "bick-4-conditioner": "https://link.amazon/B0cw0JW6s",
+}
 
-
-def amazon(asin: str) -> str:
-    url = f"https://www.amazon.com/dp/{asin}"
-    return f"{url}?tag={AFFILIATE_TAG}" if AFFILIATE_TAG else url
+# Official brand product photographs (key -> article image folder, credit). Files live in
+# /assets/images/blogs/<folder>/products/<key>.webp|.jpg as 640 px squares. Products without an
+# official photo are shown without an image rather than with a generated one.
+PRODUCT_IMAGES: dict[str, tuple[str, str]] = {
+    "demeter-christmas-tree": ("beauty/fir-balsam-perfume-guide", "Demeter Fragrance Library"),
+    "demeter-fraser-fir": ("beauty/fir-balsam-perfume-guide", "Demeter Fragrance Library"),
+    "byredo-gypsy-water": ("beauty/fir-balsam-perfume-guide", "Byredo"),
+    "thymes-frasier-fir-room-spray": ("beauty/fir-balsam-perfume-guide", "Thymes"),
+    "fratelli-orsini-isabella": ("fashion/how-to-wear-leather-gloves", "Fratelli Orsini"),
+    "fratelli-orsini-leonora": ("fashion/how-to-wear-leather-gloves", "Fratelli Orsini"),
+    "bick-4-conditioner": ("fashion/how-to-wear-leather-gloves", "Bickmore"),
+}
 
 
 DISCLOSURE = (
@@ -38,14 +59,23 @@ DISCLOSURE = (
 
 
 def shop(items: list[tuple[str, str, str, str, str]]) -> str:
-    """Render product cards: (label, product name, why it is here, best for, ASIN)."""
+    """Render product cards: (label, product name, why it is here, best for, product key)."""
     cards = []
-    for label, name, why, best, asin in items:
+    for label, name, why, best, key in items:
+        media = ""
+        if key in PRODUCT_IMAGES:
+            folder, credit = PRODUCT_IMAGES[key]
+            root = f"/assets/images/blogs/{folder}/products/{key}"
+            media = (f'<figure class="shop-item__media"><picture><source type="image/webp" srcset="{root}.webp">'
+                     f'<img src="{root}.jpg" width="640" height="640" loading="lazy" decoding="async" '
+                     f'alt="{html.escape(name)} product photo"></picture>'
+                     f'<figcaption>Image: {html.escape(credit)}</figcaption></figure>')
         cards.append(
-            f'<div class="shop-item"><p class="shop-item__label">{label}</p><h3>{name}</h3><p>{why}</p>'
+            f'<div class="shop-item{" shop-item--media" if media else ""}">{media}<div class="shop-item__text">'
+            f'<p class="shop-item__label">{label}</p><h3>{name}</h3><p>{why}</p>'
             f'<p class="shop-item__fit"><strong>Best for:</strong> {best}</p>'
-            f'<a class="shop-item__link" href="{amazon(asin)}" target="_blank" rel="sponsored nofollow noopener">'
-            f'Check price on Amazon</a></div>'
+            f'<a class="shop-item__link" href="{AFFILIATE_LINKS[key]}" target="_blank" rel="sponsored nofollow noopener">'
+            f'Check price on Amazon</a></div></div>'
         )
     return '<div class="shop-list">' + "".join(cards) + "</div>"
 
@@ -55,8 +85,9 @@ def end_note() -> str:
             'For corrections, contact <a href="mailto:hello@byforo.com">hello@byforo.com</a>.</p></div>')
 
 
-IMAGE_NOTE = ("Images are natural-light still lifes created for by.foro with an image generator. They illustrate "
-              "the ideas in this guide and are not photographs of the products listed.")
+IMAGE_NOTE = ("The large scene images are natural-light still lifes created for by.foro with an image generator; "
+              "they show no specific product. Product photos in the shopping cards are the brands' own images, "
+              "credited under each one.")
 
 # ---------------------------------------------------------------- fir balsam perfume
 
@@ -65,31 +96,31 @@ FIR_PRODUCTS = shop([
      "Demeter describes it as a bright green evergreen, and that is exactly how it wears: freshly cut branches, "
      "sap and a little cold air. It is a light cologne, so it fades faster than a perfume oil or eau de parfum, "
      "but the small bottle makes it an easy, low-risk way to find out whether you enjoy wearing the note at all.",
-     "testing the idea, layering under vanilla or musk, December weekends", "B000BPRNPE"),
-    ("Cleaner needles", "DEMETER Fraser Fir Cologne Spray, 3.4 oz",
+     "testing the idea, layering under vanilla or musk, December weekends", "demeter-christmas-tree"),
+    ("Cleaner needles", "DEMETER Fraser Fir Cologne Spray",
      "Where Christmas Tree leans sappy, Fraser Fir is the cooler, more needle-led version. It is simple by design, "
      "which makes it useful as a layering scent: one spray adds a green, wintry edge to a perfume you already own.",
-     "people who want fir without sweetness, layering", "B077Y5ZN3Q"),
+     "people who want fir without sweetness, layering", "demeter-fraser-fir"),
     ("Fir in a classic", "Abercrombie & Fitch Fierce Eau de Cologne",
      "Fierce has been around since 2002 and fir sits in its opening alongside cardamom, lemon and orange, before "
      "the scent settles into musk, vetiver and oakmoss. It is sold as a men's fragrance, but anyone who likes "
      "crisp, clean woods can wear it. Think of it as fir in a white shirt.",
-     "everyday wear, the office, a familiar starting point", "B01G8O9PA2"),
+     "everyday wear, the office, a familiar starting point", "af-fierce"),
     ("Soft forest", "Byredo Gypsy Water Eau de Parfum",
      "Strictly speaking this is pine needles and juniper rather than fir, wrapped in incense, amber, vanilla and "
      "sandalwood. That softness is the point. It smells like a walk through a forest that ends somewhere warm, "
      "and it is the most polished bottle on this list.",
-     "a signature winter scent, gifting, people who find fir too sharp", "B00APOPOKC"),
+     "a signature winter scent, gifting, people who find fir too sharp", "byredo-gypsy-water"),
     ("Fireside, not forest", "Maison Margiela Replica By the Fireplace Eau de Toilette",
      "No fir here. Instead you get clove, chestnut, juniper, guaiac wood, vanilla and Peru balsam. It is included "
      "because many people searching for a Christmas tree perfume are really after the whole winter evening, and "
      "this is the bottle that gets closest to it.",
-     "cold evenings, anyone who wants smoke and sweetness more than greenery", "B016PIL63K"),
+     "cold evenings, anyone who wants smoke and sweetness more than greenery", "margiela-by-the-fireplace"),
     ("For the room", "Thymes Frasier Fir Tree and Room Spray, 3.75 oz",
      "Thymes builds its Frasier Fir scent from Siberian fir needles, cedarwood and sandalwood. This is a home "
      "spray, not a skin fragrance, so keep it for curtains, the hallway or an artificial tree. Used that way, it "
      "lets you wear something softer on skin while the house smells of the forest.",
-     "scenting the home, artificial trees, guests arriving", "B08CVTPMN7"),
+     "scenting the home, artificial trees, guests arriving", "thymes-frasier-fir-room-spray"),
 ])
 
 FIR_BODY = f"""
@@ -125,7 +156,7 @@ INGLENOOK_BODY = f"""
 <section id="small"><h2>Inglenook ideas for flats and small rooms</h2><p>You do not need a farmhouse to borrow the idea. In a flat with a chimney breast, a slim stove or electric fire in the opening and a short bench in one alcove gives you a fireside seat in very little space. Where there is no chimney, a bench under a window, a deep shelf and a lamp can still create the same sense of a small, warm place to sit.</p><p>Rented homes need furniture that can leave with you. A freestanding storage bench with a thick cushion, placed in an alcove and paired with a plug-in wall light, gets surprisingly close to a built-in nook. Choose a bench with a solid back if it will sit against a wall, so it feels anchored rather than temporary.</p><p>Japanese houses have long used built-in edge spaces in a similar way. Our guide to the <a href="/blogs/home/engawa-modern-house-ideas/">engawa</a> looks at another threshold seat that sits between rooms rather than beside a fire.</p></section>
 <section id="questions"><h2>Questions to ask before you build</h2><ul><li>Is the existing chimney suitable for a stove, and has it been inspected?</li><li>What clearances does the chosen stove require to combustible materials?</li><li>How big must the hearth be, and what will it be made from?</li><li>Who will certify the installation and provide the paperwork?</li><li>Can the bench be built after the cushions are chosen?</li><li>Where will logs, kindling and tools be stored?</li><li>Where do the lights, switches and sockets go?</li></ul><p>A good joiner and a qualified stove installer working together early will save you from expensive changes later. Ask both to look at the same drawing.</p></section>
 <section class="article-faq"><h2>Inglenook questions</h2><h3>What is an inglenook fireplace?</h3><p>An inglenook is a recess around a fireplace with seating built into it or directly beside it. The name comes from ingle, an old word for a hearth fire, and nook, meaning a small corner.</p><h3>Can you have an inglenook with a wood burning stove?</h3><p>Yes. A stove is one of the most popular ways to use an inglenook today. The stove's installation instructions and local building rules set the safe distances to benches and other combustible materials.</p><h3>How deep should an inglenook bench be?</h3><p>A depth of about 45 to 55 cm suits most people, with a seat height of around 45 cm including the cushion. Allow extra depth for back cushions.</p><h3>Can you add an inglenook to a modern house?</h3><p>Yes. Modern inglenooks often use a stove set into a wall of joinery or a single built-in bench beside a chimney breast. Simple materials and good lighting stop it looking like a period copy.</p><h3>Do you need a chimney for an inglenook?</h3><p>Not necessarily. A built-in bench beside an electric fire, or even a sheltered bench with a lamp and shelves, can create the same cosy feeling without a flue.</p><h3>Do I need building regulations approval for a new stove?</h3><p>In England and Wales, installing a new stove or flue must meet the Building Regulations. A registered installer can certify the work. Elsewhere, check local codes before you start.</p></section>
-<section class="source-note"><h2>Sources and image note</h2><p>The history of the inglenook draws on the <a href="https://en.wikipedia.org/wiki/Inglenook" target="_blank" rel="noopener noreferrer">Inglenook entry on Wikipedia</a> and <a href="https://www.homebuilding.co.uk/advice/inglenook-fireplace" target="_blank" rel="noopener noreferrer">Homebuilding &amp; Renovating</a>. Regulation details refer to England and Wales and were checked against the UK government's Approved Document J page linked above. Bench dimensions are typical starting points rather than rules. {IMAGE_NOTE}</p></section>
+<section class="source-note"><h2>Sources and image note</h2><p>The history of the inglenook draws on the <a href="https://en.wikipedia.org/wiki/Inglenook" target="_blank" rel="noopener noreferrer">Inglenook entry on Wikipedia</a> and <a href="https://www.homebuilding.co.uk/advice/inglenook-fireplace" target="_blank" rel="noopener noreferrer">Homebuilding &amp; Renovating</a>. Regulation details refer to England and Wales and were checked against the UK government's Approved Document J page linked above. Bench dimensions are typical starting points rather than rules. Images are natural-light still lifes created for by.foro with an image generator; they illustrate the ideas in this guide and show no real home or product.</p></section>
 {end_note()}
 """
 
@@ -136,30 +167,30 @@ GLOVE_PRODUCTS = shop([
      "Soft Italian lambskin with a full knitted cashmere lining, in a clean wrist length that sits neatly under "
      "almost any coat sleeve. The cut is simple enough to wear every day for years, and the brand sizes in half "
      "sizes, which makes a close fit easier.",
-     "a camel, black or navy wool coat, daily commuting", "B003SFYVUE"),
+     "a camel, black or navy wool coat, daily commuting", "fratelli-orsini-isabella"),
     ("Best value", "Harssidanzar Lambskin Leather Gloves, Cashmere Lined (GL006)",
      "A long-standing Amazon favourite: lambskin outer, cashmere lining and around ten colours. It is a smart "
      "way to try a colour you are unsure about, such as burgundy or tan, before spending more.",
-     "a second pair in a fashion colour, gifting", "B076YPB6NN"),
+     "a second pair in a fashion colour, gifting", "harssidanzar-gl006"),
     ("For phones and commutes", "Isotoner Smartouch Stretch Leather Fleece-Lined Gloves",
      "Leather blended with a little stretch for a snug fit, a warm fleece lining and touchscreen-friendly "
      "fingertips, so you can answer a message at the bus stop without taking them off.",
-     "busy mornings, puffers and casual coats", "B00X5YLWDW"),
+     "busy mornings, puffers and casual coats", "isotoner-smartouch-stretch"),
     ("A longer line", "Fratelli Orsini Leonora 6-Button Cashmere-Lined Gloves",
      "A six-button glove reaches roughly six inches past the wrist, enough to meet a three-quarter or "
      "bracelet-length sleeve and keep the gap covered. Lambskin outside, cashmere inside, and a very polished "
      "look with a cropped coat.",
-     "three-quarter sleeve coats, cropped jackets, elegant daywear", "B0HQ12M5JB"),
+     "three-quarter sleeve coats, cropped jackets, elegant daywear", "fratelli-orsini-leonora"),
     ("Evening length", "WARMEN Opera Long Nappa Leather Gloves",
      "Elbow-length lambskin nappa for evening dresses, capes and sleeveless coats. The listing describes the "
      "gloves as unlined, which keeps them slim enough to slide under a sleeve, but makes them better for "
      "occasions than for long winter walks.",
-     "parties, weddings, capes and short-sleeved knits", "B008ORBGPE"),
+     "parties, weddings, capes and short-sleeved knits", "warmen-opera-long"),
     ("Care", "Bickmore Bick 4 Leather Conditioner, 8 oz",
      "A wax-free conditioner for smooth finished leather that the maker says will not darken it. A little on a "
      "soft cloth two or three times a season keeps gloves supple. Test on a hidden spot first, and do not use it "
      "on suede or nubuck.",
-     "keeping smooth leather gloves soft for years", "B001CS2Q4M"),
+     "keeping smooth leather gloves soft for years", "bick-4-conditioner"),
 ])
 
 GLOVE_BODY = f"""
