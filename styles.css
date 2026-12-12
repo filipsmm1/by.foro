@@ -1391,3 +1391,19 @@ p,li{text-wrap:pretty}
   img.m-img{opacity:1}
   .mag-intro>*,.article-hero>*,.mag-feature__card,.mag-latest,.cookie-panel--compact{animation:none}
 }
+.affiliate-note{margin:1.5rem 0;padding:.9rem 1.1rem;border-left:2px solid var(--wine);background:rgba(222,211,195,.4);font-size:.86rem;line-height:1.55;color:var(--muted)}
+.shop-list{display:grid;gap:1.1rem;margin:2rem 0}
+.shop-item{padding:1.5rem 1.6rem 1.6rem;border:1px solid var(--line);background:var(--white)}
+.shop-item h3{margin:.2rem 0 .7rem;font-size:clamp(1.45rem,2.4vw,1.9rem);line-height:1.12}
+.shop-item p{margin-bottom:.8rem}
+.shop-item__label{margin:0;font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--wine)}
+.shop-item__fit{font-size:.92rem;color:var(--muted)}
+.article-body .shop-item__link{display:inline-flex;align-items:center;gap:.6rem;margin-top:.3rem;padding:.75rem 1.2rem;background:var(--ink);color:var(--white);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background .25s var(--ease)}
+.article-body .shop-item__link::after{content:"\2197";font-size:.9em}
+.article-body .shop-item__link:hover,.article-body .shop-item__link:focus-visible{background:var(--wine)}
+@media (min-width:900px){.shop-list{grid-template-columns:1fr 1fr}}
+@media (max-width:1080px){.article-layout{grid-template-columns:minmax(0,760px);justify-content:center}}
+.shop-item--media{padding-top:0;overflow:hidden}
+.shop-item__media{margin:0 -1.6rem 1.2rem;background:#fff;border-bottom:1px solid var(--line)}
+.shop-item__media img{width:100%;height:240px;object-fit:contain;padding:1rem}
+.shop-item__media figcaption{padding:0 1rem .55rem;text-align:right;font-size:.66rem;letter-spacing:.04em;color:var(--muted)}

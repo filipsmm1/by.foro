@@ -1,5 +1,68 @@
 [
   {
+    "title": "Fir Balsam Perfume Should Smell Like the Tree, Not the Air Freshener",
+    "seoTitle": "Fir Balsam Perfume: What It Smells Like and What to Buy",
+    "department": "beauty",
+    "topic": "fragrance",
+    "published": "2026-12-12",
+    "readingMinutes": 13,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/beauty/fir-balsam-perfume-guide/",
+    "excerpt": "Green needles, sticky resin and a little sweetness. The trick is keeping the forest and losing the novelty.",
+    "metaDescription": "What fir balsam perfume smells like, how it differs from pine, how to wear a Christmas tree scent without smelling like a candle, and six bottles to try.",
+    "image": {
+      "webp": "/assets/images/blogs/beauty/fir-balsam-perfume-guide/fir-balsam-perfume-guide-hero.webp",
+      "fallback": "/assets/images/blogs/beauty/fir-balsam-perfume-guide/fir-balsam-perfume-guide-hero.jpg",
+      "alt": "Small unlabelled glass perfume bottle on a chipped white windowsill beside a cut fir branch, with a snowy garden outside",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Fragrance",
+    "breadcrumbTopic": true
+  },
+  {
+    "title": "An Inglenook Turns the Fire Into a Room of Its Own",
+    "seoTitle": "Inglenook Fireplace Ideas: Modern Fireside Nooks That Work",
+    "department": "home",
+    "topic": "architecture",
+    "published": "2026-12-12",
+    "readingMinutes": 12,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/home/inglenook-fireplace-ideas/",
+    "excerpt": "A bench, a fire and a lower ceiling. The oldest cosy corner in the house still has a lot to teach a new one.",
+    "metaDescription": "Inglenook fireplace ideas for modern homes: what an inglenook is, five layouts, bench sizes, stove safety, lighting, storage and small-space versions.",
+    "image": {
+      "webp": "/assets/images/blogs/home/inglenook-fireplace-ideas/inglenook-fireplace-ideas-hero.webp",
+      "fallback": "/assets/images/blogs/home/inglenook-fireplace-ideas/inglenook-fireplace-ideas-hero.jpg",
+      "alt": "Limewashed inglenook recess with a black wood stove on a stone hearth, oak benches with linen cushions on both sides and logs stored under one seat",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Architecture",
+    "breadcrumbTopic": true
+  },
+  {
+    "title": "Leather Gloves Are the Winter Detail That Finishes the Coat",
+    "seoTitle": "How to Wear Leather Gloves: Length, Colour and Fit Guide",
+    "department": "fashion",
+    "topic": "accessories",
+    "published": "2026-12-12",
+    "readingMinutes": 12,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/fashion/how-to-wear-leather-gloves/",
+    "excerpt": "Gloves sit exactly where the sleeve ends, which is why they decide whether a coat looks finished.",
+    "metaDescription": "How to wear leather gloves with every winter coat: the right length for your sleeves, colours that work, fit, linings, care and six pairs to buy.",
+    "image": {
+      "webp": "/assets/images/blogs/fashion/how-to-wear-leather-gloves/how-to-wear-leather-gloves-hero.webp",
+      "fallback": "/assets/images/blogs/fashion/how-to-wear-leather-gloves/how-to-wear-leather-gloves-hero.jpg",
+      "alt": "Worn chocolate-brown leather gloves resting on the sleeve of a camel wool coat draped over an oak chair beside a grey scarf",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Accessories",
+    "breadcrumbTopic": true
+  },
+  {
     "title": "A Kitchen Rooflight Works Best Where the Daylight Is Missing",
     "seoTitle": "Kitchen Extension Rooflight Ideas: Light, Layout and Shade",
     "department": "home",
