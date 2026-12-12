@@ -39,7 +39,7 @@ AFFILIATE_LINKS = {
 
 # Official brand product photographs (key -> article image folder, credit). Files live in
 # /assets/images/blogs/<folder>/products/<key>.webp|.jpg as 640 px squares. Products without an
-# official photo are shown without an image rather than with a generated one.
+# official photo use the Amazon listing photo the owner supplied; never a generated image.
 PRODUCT_IMAGES: dict[str, tuple[str, str]] = {
     "demeter-christmas-tree": ("beauty/fir-balsam-perfume-guide", "Demeter Fragrance Library"),
     "demeter-fraser-fir": ("beauty/fir-balsam-perfume-guide", "Demeter Fragrance Library"),
@@ -48,6 +48,11 @@ PRODUCT_IMAGES: dict[str, tuple[str, str]] = {
     "fratelli-orsini-isabella": ("fashion/how-to-wear-leather-gloves", "Fratelli Orsini"),
     "fratelli-orsini-leonora": ("fashion/how-to-wear-leather-gloves", "Fratelli Orsini"),
     "bick-4-conditioner": ("fashion/how-to-wear-leather-gloves", "Bickmore"),
+    "af-fierce": ("beauty/fir-balsam-perfume-guide", "Amazon"),
+    "margiela-by-the-fireplace": ("beauty/fir-balsam-perfume-guide", "Amazon"),
+    "harssidanzar-gl006": ("fashion/how-to-wear-leather-gloves", "Amazon"),
+    "isotoner-smartouch-stretch": ("fashion/how-to-wear-leather-gloves", "Amazon"),
+    "warmen-opera-long": ("fashion/how-to-wear-leather-gloves", "Amazon"),
 }
 
 
@@ -86,8 +91,8 @@ def end_note() -> str:
 
 
 IMAGE_NOTE = ("The large scene images are natural-light still lifes created for by.foro with an image generator; "
-              "they show no specific product. Product photos in the shopping cards are the brands' own images, "
-              "credited under each one.")
+              "they show no specific product. Product photos in the shopping cards are real photos of each product from the brand or the "
+              "Amazon listing, credited under each one.")
 
 # ---------------------------------------------------------------- fir balsam perfume
 
