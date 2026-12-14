@@ -1,5 +1,68 @@
 [
   {
+    "title": "Aqua Splash Is Pantone's 2027 Colour. Here Is How to Live With It",
+    "seoTitle": "Aqua Splash Decor Ideas: Pantone's 2027 Colour at Home",
+    "department": "home",
+    "topic": "colour",
+    "published": "2026-12-14",
+    "readingMinutes": 11,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/home/aqua-splash-decorating-ideas/",
+    "excerpt": "A clear blue-green that changes with the light. Warm it up with brown, oak and brass and it becomes very easy to love.",
+    "metaDescription": "How to decorate with Aqua Splash, Pantone's Colour of the Year 2027: what the colour is, the best pairings, room-by-room ideas and choosing the right paint.",
+    "image": {
+      "webp": "/assets/images/blogs/home/aqua-splash-decorating-ideas/aqua-splash-decorating-ideas-hero.webp",
+      "fallback": "/assets/images/blogs/home/aqua-splash-decorating-ideas/aqua-splash-decorating-ideas-hero.jpg",
+      "alt": "Wall painted in soft aqua limewash behind a worn walnut sideboard with old books and a brown jug, and a chocolate-brown throw on an oak chair",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Colour",
+    "breadcrumbTopic": true
+  },
+  {
+    "title": "Extradressed Is the 2027 Trend for Everyone Who Misses Getting Dressed",
+    "seoTitle": "Extradressed: How to Wear Pinterest's 2027 Fashion Trend",
+    "department": "fashion",
+    "topic": "trends",
+    "published": "2026-12-14",
+    "readingMinutes": 10,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/fashion/extradressed-trend/",
+    "excerpt": "Sequins on a Tuesday, too many rings and a beaded clutch at lunch. The blog era is back, and it is more fun this time.",
+    "metaDescription": "What the Extradressed trend is, why 2010s blogger style is back, the key pieces and seven outfit ideas to wear Pinterest's 2027 maximalist trend every day.",
+    "image": {
+      "webp": "/assets/images/blogs/fashion/extradressed-trend/extradressed-trend-hero.webp",
+      "fallback": "/assets/images/blogs/fashion/extradressed-trend/extradressed-trend-hero.jpg",
+      "alt": "Gold sequin skirt, black satin top, beaded clutch and chunky rings on rumpled white sheets, with black kitten heels on the floor",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Trends",
+    "breadcrumbTopic": true
+  },
+  {
+    "title": "The Grown-Up Sleepover Is the Best Night In of 2027",
+    "seoTitle": "Grown-Up Sleepover Ideas: How to Host an Adult Sleepover",
+    "department": "culture",
+    "topic": "hosting",
+    "published": "2026-12-14",
+    "readingMinutes": 10,
+    "readingWordsPerMinute": 195,
+    "url": "/blogs/culture/grown-up-sleepover-ideas/",
+    "excerpt": "Pyjamas, a pillow fort and a slow breakfast. Adults are rediscovering the sleepover, and it beats another night out.",
+    "metaDescription": "How to host a grown-up sleepover: planning, sleeping set-up, eight theme ideas, food, matching pyjamas and etiquette for Pinterest's Slumber Squads trend.",
+    "image": {
+      "webp": "/assets/images/blogs/culture/grown-up-sleepover-ideas/grown-up-sleepover-ideas-hero.webp",
+      "fallback": "/assets/images/blogs/culture/grown-up-sleepover-ideas/grown-up-sleepover-ideas-hero.jpg",
+      "alt": "Living room floor covered in mattresses, mismatched duvets and pillows under a blanket fort, with pizza boxes, popcorn and mugs of tea",
+      "width": 1536,
+      "height": 1024
+    },
+    "articleSection": "Hosting",
+    "breadcrumbTopic": true
+  },
+  {
     "title": "Fir Balsam Perfume Should Smell Like the Tree, Not the Air Freshener",
     "seoTitle": "Fir Balsam Perfume: What It Smells Like and What to Buy",
     "department": "beauty",
