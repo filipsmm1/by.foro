@@ -348,6 +348,7 @@ TOPIC_LABELS = {
     "personal-style": "Personal style",
     "summer-style": "Summer style",
     "luxury-decor": "Luxury decor",
+    "colour": "Colour",
     "lived-in-interiors": "Lived-in interiors",
     "reading-nooks": "Reading nooks",
     "kitchens": "Kitchens",
